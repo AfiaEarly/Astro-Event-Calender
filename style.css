@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;600&display=swap");
+
+:root {
+  --paper: #f1e8d5;
+  --card: #f8f2e4;
+  --ink: #18233f;
+  --muted: #6a6455;
+  --red: #b23a24;
+  --gold: #9a7216;
+  --teal: #1f6b66;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* faint chart grid */
+  background-image:
+    linear-gradient(rgba(24,35,63,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24,35,63,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; margin: 0; }
+
+/* header with orbit rings */
+header {
+  text-align: center;
+  padding: 56px 0 44px;
+  margin-bottom: 24px;
+  border-bottom: 4px double var(--ink);
+  background: repeating-radial-gradient(circle at 50% 100%,
+    transparent 0 38px, rgba(178,58,36,0.25) 38px 39px);
+}
+h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); line-height: 1; }
+header p { margin: 10px 0 0; font: italic 500 1.3rem "Cormorant Garamond", Georgia, serif; color: var(--red); }
+footer { margin-top: 40px; padding: 20px 0; text-align: center; border-top: 4px double var(--ink); color: var(--muted); }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+#countdown {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* calendar */
+#calendar {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+#month-title { font-size: 2rem; }
+#grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; justify-items: center; }
+.day-name { font-weight: 600; font-size: 0.75rem; color: var(--red); }
+.day {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  border: 1px solid rgba(24,35,63,0.3);
+  border-radius: 50%;
+  line-height: 1.1;
+}
+.day:has(span) { border: 2px solid var(--ink); background: #e9dcba; }
+.day.today { background: var(--red); border-color: var(--red); color: var(--paper); }
+.day span { cursor: pointer; }
+
+/* buttons and search */
+button, input { font: inherit; color: var(--ink); }
+button { cursor: pointer; padding: 6px 12px; background: transparent; border: 1px solid var(--ink); }
+button:hover { background: var(--ink); color: var(--paper); }
+.controls { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+.controls input { width: 100%; padding: 10px 0; background: transparent; border: 0; border-bottom: 2px solid var(--ink); }
+.controls button.active { background: var(--red); border-color: var(--red); color: var(--paper); }
+
+/* event list, like entries in a catalogue */
+#events { grid-column: 2; counter-reset: entry; }
+#events h2 { font-size: 1.8rem; border-bottom: 1px solid var(--ink); }
+.event-card {
+  --type: var(--ink);
+  counter-increment: entry;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(24,35,63,0.4);
+  cursor: pointer;
+}
+.event-card::before {
+  content: counter(entry, decimal-leading-zero);
+  grid-row: span 2;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--type);
+  border-radius: 50%;
+  color: var(--type);
+  font-weight: 600;
+}
+.event-card:hover::before { background: var(--type); color: var(--paper); }
+.event-card h3 { font-size: 1.35rem; line-height: 1.2; }
+.event-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.moon { --type: var(--gold); }
+.eclipse { --type: var(--red); }
+.meteor { --type: var(--teal); }
+
+/* popup */
+dialog { width: min(360px, 90vw); padding: 24px; color: var(--ink); background: var(--card); border: 1px solid var(--ink); box-shadow: 8px 8px 0 var(--red); }
+dialog h3 { font-size: 1.8rem; }
+dialog::backdrop { background: rgba(24,35,63,0.7); }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  #calendar, .controls, #events { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 600px) {
+  body { padding: 0 12px; }
+  header { padding: 32px 0 28px; }
+  #countdown { font-size: 0.85rem; }
+  #calendar { padding: 10px; box-shadow: 5px 5px 0 var(--ink); }
+  #grid { gap: 3px; }
+  .day { font-size: 0.7rem; }
+}
+
+/* location picker */
+.location { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.location select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--ink); padding: 6px; }
+#loc-status { width: 100%; font: 0.8rem "IBM Plex Mono", monospace; color: var(--muted); }

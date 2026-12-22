@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astronomy Event Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Astronomy Event Calendar</h1>
+    <p>Never miss what's happening in the sky.</p>
+    <div class="location">
+      <select id="location" aria-label="Location"></select>
+      <button id="locate" type="button">Use my location</button>
+      <p id="loc-status"></p>
+    </div>
+  </header>
+
+  <main>
+    <p id="countdown"></p>
+
+    <section id="calendar">
+      <div class="cal-header">
+        <button id="prev">◀</button>
+        <h2 id="month-title"></h2>
+        <button id="next">▶</button>
+      </div>
+      <div id="grid"></div>
+    </section>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Search events...">
+      <button data-type="all" class="active">All</button>
+      <button data-type="moon">Moon</button>
+      <button data-type="eclipse">Eclipses</button>
+      <button data-type="meteor">Meteor showers</button>
+    </div>
+
+    <section id="events">
+      <h2>Upcoming Events</h2>
+    </section>
+  </main>
+
+  <dialog id="details">
+    <h3 id="d-name"></h3>
+    <p id="d-date"></p>
+    <p id="d-info"></p>
+    <p id="d-visible"></p>
+    <form method="dialog">
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>Made by me while learning web development.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
